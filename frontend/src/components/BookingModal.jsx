@@ -73,12 +73,41 @@ export default function BookingModal({ open, onClose }) {
           company_website: form.trap, // honeypot
         }),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.ok) throw new Error(data.error || "Something went wrong.");
+
+      // If response is not OK, try to extract a useful message (JSON or text)
+      if (!res.ok) {
+        let errMsg = `Request failed (${res.status})`;
+        try {
+          const json = await res.json();
+          if (json && json.error) errMsg = json.error;
+          else errMsg = JSON.stringify(json);
+        } catch (e) {
+          try {
+            const txt = await res.text();
+            if (txt) errMsg = txt;
+          } catch (ee) {
+            /* ignore */
+          }
+        }
+        throw new Error(errMsg || "Could not send right now. Please try again.");
+      }
+
+      // Try to read JSON body if present
+      let data = null;
+      try {
+        data = await res.json();
+      } catch (e) {
+        data = null;
+      }
+
+      if (data && data.ok === false) throw new Error(data.error || "Could not send right now. Please try again.");
+
       setStatus({ loading: false, error: "" });
       setStep(4);
     } catch (e) {
-      setStatus({ loading: false, error: e.message || "Could not send. Try again." });
+      console.error("Booking submit error:", e);
+      const msg = e && e.message ? e.message : "Could not send. Try again.";
+      setStatus({ loading: false, error: msg });
     }
   };
 
