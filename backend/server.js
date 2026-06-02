@@ -15,18 +15,12 @@ console.log("SERVER: OWNER_EMAIL=", process.env.OWNER_EMAIL);
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Allow one or more comma-separated origins
-const origins = (process.env.CLIENT_ORIGIN || "http://localhost:5173")
-  .split(",")
-  .map((o) => o.trim());
-
+// CORS: allow the Vercel frontend origin (and restrict methods)
 app.use(
   cors({
-    origin: (origin, cb) => {
-      // allow tools like curl/postman (no origin) and whitelisted origins
-      if (!origin || origins.includes(origin)) return cb(null, true);
-      return cb(new Error("Not allowed by CORS"));
-    },
+    origin: "https://dg-shaw-ventures.vercel.app",
+    methods: ["GET", "POST", "OPTIONS"],
+    credentials: true,
   })
 );
 
