@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-cream text-ink font-body antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3 {
+    @apply font-display;
+    letter-spacing: -0.02em;
+    line-height: 0.96;
+  }
+  /* 16px inputs prevent iOS zoom-on-focus */
+  input, textarea, select {
+    font-size: 16px;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1180px] px-5 sm:px-7;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-display font-bold
+           rounded-full border-2 border-ink cursor-pointer select-none
+           px-6 py-3 text-[0.95rem] transition-transform duration-200 active:scale-[.97];
+  }
+  .btn-yellow {
+    @apply bg-brandyellow text-ink shadow-hardsm hover:-translate-x-0.5 hover:-translate-y-0.5;
+  }
+  .btn-orange {
+    @apply bg-orange text-ink shadow-hardsm hover:-translate-x-0.5 hover:-translate-y-0.5;
+  }
+  .btn-ghost {
+    @apply bg-transparent text-ink hover:bg-ink hover:text-cream;
+  }
+  .btn-light {
+    @apply bg-cream text-ink border-cream;
+  }
+  .btn-outline-light {
+    @apply bg-transparent text-cream border-cream hover:bg-cream hover:text-ink;
+  }
+  .section-tag {
+    @apply inline-block font-display font-bold text-[0.78rem] tracking-[0.18em] uppercase text-muted;
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
