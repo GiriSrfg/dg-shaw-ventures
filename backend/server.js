@@ -5,7 +5,7 @@ dotenv.config();
 import express from "express";
 import cors from "cors";
 import rateLimit from "express-rate-limit";
-import contactRouter from "./routes/contact.js";
+import contactRouter, { verifyTransporter } from "./routes/contact.js";
 
 // Debug: log the SMTP host and owner email on startup
 console.log("SERVER: CLIENT_ORIGIN=", process.env.CLIENT_ORIGIN);
@@ -38,6 +38,15 @@ const limiter = rateLimit({
 app.get("/api/health", (_req, res) => res.json({ ok: true }));
 app.use("/api/contact", limiter, contactRouter);
 
-app.listen(PORT, () => {
-  console.log(`✅ D&G Shaw backend running on http://localhost:${PORT}`);
-});
+// Verify SMTP transporter on startup (non-fatal)
+(async () => {
+  try {
+    await verifyTransporter();
+  } catch (e) {
+    // verifyTransporter logs errors; continue starting server
+  }
+
+  app.listen(PORT, () => {
+    console.log(`✅ D&G Shaw backend running on http://localhost:${PORT}`);
+  });
+})();
