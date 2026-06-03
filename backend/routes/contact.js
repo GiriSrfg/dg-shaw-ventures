@@ -46,9 +46,8 @@ function createTransporterFromEnv() {
 }
 
 // Exported helper to verify transporter on server startup
-export async function verifyTransporter() {
-  // Attempt to (re)create transporter now — in ESM imports dotenv may not have
-  // been applied at earlier module evaluation time.
+export function verifyTransporter() {
+  // Attempt to (re)create transporter now — dotenv should already be loaded
   if (!transporter) createTransporterFromEnv();
 
   if (!transporter) {
@@ -56,12 +55,16 @@ export async function verifyTransporter() {
     return;
   }
 
-  try {
-    await transporter.verify();
-    console.log("SMTP Connected Successfully");
-  } catch (err) {
-    console.error("SMTP verification failed:", err && err.stack ? err.stack : err);
-  }
+  // Non-blocking verification: do not await. Log success or warning only.
+  transporter
+    .verify()
+    .then(() => {
+      console.log("SMTP Connected Successfully");
+    })
+    .catch((err) => {
+      // Warning only — verification failures should not block startup
+      console.warn("SMTP verification warning (non-blocking):", err && err.stack ? err.stack : err);
+    });
 }
 
 // Send mail with timeout to avoid hanging requests

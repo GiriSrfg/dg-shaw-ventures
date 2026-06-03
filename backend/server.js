@@ -39,14 +39,13 @@ app.get("/api/health", (_req, res) => res.json({ ok: true }));
 app.use("/api/contact", limiter, contactRouter);
 
 // Verify SMTP transporter on startup (non-fatal)
-(async () => {
-  try {
-    await verifyTransporter();
-  } catch (e) {
-    // verifyTransporter logs errors; continue starting server
-  }
+// Kick off non-blocking SMTP verification, but do not wait for it.
+try {
+  verifyTransporter();
+} catch (e) {
+  // ignore — verification runs non-blocking and logs its own warnings
+}
 
-  app.listen(PORT, () => {
-    console.log(`✅ D&G Shaw backend running on http://localhost:${PORT}`);
-  });
-})();
+app.listen(PORT, () => {
+  console.log(`✅ D&G Shaw backend running on http://localhost:${PORT}`);
+});
