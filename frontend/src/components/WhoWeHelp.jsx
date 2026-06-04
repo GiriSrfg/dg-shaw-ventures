@@ -8,7 +8,7 @@ const CARDS = [
   {
     title: "For Businesses",
     lead: "From the books to the brand — we help companies grow stronger, smarter and faster.",
-    items: ["Finance Consulting", "Website Development", "Digital Marketing"],
+    items: ["Financial & Investment Advisory", "Website Development", "Digital Marketing"],
     cta: "Work with us →",
     rotate: "-1.6deg",
     icon: (
@@ -36,7 +36,7 @@ const CARDS = [
   },
 ];
 
-export default function WhoWeHelp() {
+export default function WhoWeHelp({ onBook }) {
   return (
     <section className="py-16 sm:py-20">
       <div className="wrap">
@@ -51,26 +51,46 @@ export default function WhoWeHelp() {
         </Reveal>
 
         <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
-          {CARDS.map((c, i) => (
-            <Reveal
-              key={c.title}
-              delay={i * 0.08}
-              className="bg-white border-2 border-ink rounded-[26px] p-8 sm:p-9 shadow-hard md:[transform:rotate(var(--r))]"
-              style={{ "--r": c.rotate }}
-            >
-              <div className="mb-5">{c.icon}</div>
-              <h3 className="text-2xl mb-2">{c.title}</h3>
-              <p className="text-muted mb-5 text-[0.98rem]">{c.lead}</p>
-              <ul className="flex flex-col gap-3 mb-6">
-                {c.items.map((it) => (
-                  <li key={it} className="flex items-center gap-3 font-semibold">
-                    <Tick /> {it}
-                  </li>
-                ))}
-              </ul>
-              <span className="font-display font-bold inline-flex items-center gap-2">{c.cta}</span>
-            </Reveal>
-          ))}
+          {CARDS.map((c, i) => {
+            const handleOpen = () => {
+              // open booking modal if handler provided
+              if (typeof onBook === "function") onBook();
+              // scroll to CTA section if present
+              const el = document.getElementById("cta");
+              if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+              else window.location.hash = "#cta";
+            };
+
+            return (
+              <Reveal
+                key={c.title}
+                delay={i * 0.08}
+                className="bg-white border-2 border-ink rounded-[26px] p-8 sm:p-9 shadow-hard md:[transform:rotate(var(--r))] cursor-pointer"
+                style={{ "--r": c.rotate }}
+                onClick={handleOpen}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    handleOpen();
+                  }
+                }}
+              >
+                <div className="mb-5">{c.icon}</div>
+                <h3 className="text-2xl mb-2">{c.title}</h3>
+                <p className="text-muted mb-5 text-[0.98rem]">{c.lead}</p>
+                <ul className="flex flex-col gap-3 mb-6">
+                  {c.items.map((it) => (
+                    <li key={it} className="flex items-center gap-3 font-semibold">
+                      <Tick /> {it}
+                    </li>
+                  ))}
+                </ul>
+                <span className="font-display font-bold inline-flex items-center gap-2">{c.cta}</span>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

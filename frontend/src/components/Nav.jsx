@@ -21,9 +21,9 @@ export default function Nav({ onBook }) {
   return (
     <header className="sticky top-0 z-50 bg-cream/90 backdrop-blur border-b border-black/5">
       <nav className="wrap flex items-center justify-between h-[68px] sm:h-[74px]">
-        <a href="#top" className="flex items-center gap-2 font-display font-extrabold text-[1.3rem] sm:text-[1.45rem] tracking-tight">
+        <a href="#top" className="flex items-center gap-2 font-display font-extrabold text-[1.3rem] sm:text-[1.45rem] tracking-tight ml-1">
           <Logo size={30} />
-          <span>D&amp;G&nbsp;Shaw</span>
+          <span>D&amp;G&nbsp;Shaw&nbsp;Ventures</span>
         </a>
 
         <div className="hidden md:flex items-center gap-8">

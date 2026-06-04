@@ -21,7 +21,7 @@ export default function App() {
       <Nav onBook={openBooking} />
       <main>
         <Hero onBook={openBooking} />
-        <WhoWeHelp />
+        <WhoWeHelp onBook={openBooking} />
         <Services />
         <Impact />
         <Stories />

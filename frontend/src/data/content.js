@@ -3,7 +3,7 @@
 export const SERVICES = [
   {
     num: "01",
-    title: "Finance Consulting",
+    title: "Financial & Investment Advisory",
     desc: "Company valuation, modelling and growth strategy built on hard numbers.",
     color: "#BFA9F2",
     icon: "finance",
@@ -93,7 +93,7 @@ export const FEATURES = [
 export const PARTNERS = ["Northvale", "Brightpath", "Meridian", "Oakline", "Vertex&Co"];
 
 export const SERVICE_OPTIONS = [
-  { val: "Finance Consulting", e: "💹" },
+  { val: "Financial & Investment Advisory", e: "💹" },
   { val: "Real Estate Consulting", e: "🏠" },
   { val: "Educational Consulting", e: "🎓" },
   { val: "Website Development", e: "💻" },
