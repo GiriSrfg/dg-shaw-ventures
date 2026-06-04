@@ -9,6 +9,7 @@ import WhyChooseUs from "./components/WhyChooseUs.jsx";
 import Partners from "./components/Partners.jsx";
 import FinalCTA from "./components/FinalCTA.jsx";
 import Footer from "./components/Footer.jsx";
+import WhatsAppChat from "./components/WhatsAppChat.jsx";
 import BookingModal from "./components/BookingModal.jsx";
 
 export default function App() {
@@ -30,6 +31,7 @@ export default function App() {
         <FinalCTA onBook={openBooking} />
       </main>
       <Footer />
+      <WhatsAppChat />
       <BookingModal open={booking} onClose={closeBooking} />
     </>
   );

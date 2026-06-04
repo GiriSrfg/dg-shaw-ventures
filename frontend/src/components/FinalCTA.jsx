@@ -31,7 +31,14 @@ export default function FinalCTA({ onBook }) {
         </motion.h2>
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
           <button onClick={onBook} className="btn btn-yellow w-full sm:w-auto">Book Consultation →</button>
-          <button onClick={onBook} className="btn btn-outline-light w-full sm:w-auto">Contact Us</button>
+          <a
+            href="https://wa.me/919738774023"
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-outline-light w-full sm:w-auto"
+          >
+            Chat on WhatsApp
+          </a>
         </div>
       </div>
     </section>
