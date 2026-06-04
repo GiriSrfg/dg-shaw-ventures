@@ -77,8 +77,9 @@ export default function Footer() {
           <div>
             <h4 className="font-display text-[0.82rem] tracking-[0.14em] uppercase text-muted mb-4">Contact</h4>
             <ul className="flex flex-col gap-2.5">
-              <li><a href="info@dgshawventures.com" className="font-semibold hover:text-orange transition">info@dgshawventures.com</a></li>
-              <li><a href="tel:+9197387 74023" className="font-semibold hover:text-orange transition">+91 97387 74023</a></li>
+              <li><a href="mailto:info@dgshawventures.com" className="font-semibold hover:text-orange transition">info@dgshawventures.com</a></li>
+              <li><a href="tel:+919738774023" className="font-semibold hover:text-orange transition">+91 97387 74023</a></li>
+              <li className="text-muted text-sm">Secondary: <a href="tel:+917975021897" className="hover:text-orange transition">+91 79750 21897</a></li>
               <li className="text-muted">Chennai, India</li>
             </ul>
           </div>
