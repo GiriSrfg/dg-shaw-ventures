@@ -77,8 +77,8 @@ export const STORIES = [
 ];
 
 export const METRICS = [
-  { big: "100+", label: "Consultations Delivered", bg: "#D9CDFA", rot: "-2deg", ty: "8px" },
-  { big: "50+", label: "Projects Delivered", bg: "#F6C445", rot: "1.4deg", ty: "-10px" },
+  { big: "10+", label: "Consultations Delivered", bg: "#D9CDFA", rot: "-2deg", ty: "8px" },
+  { big: "5+", label: "Projects Delivered", bg: "#F6C445", rot: "1.4deg", ty: "-10px" },
   { big: "95%", label: "Client Satisfaction", bg: "#FFB48C", rot: "-1.4deg", ty: "6px" },
   { big: "5+", label: "Core Service Areas", bg: "#FFFFFF", rot: "2deg", ty: "-6px" },
 ];
