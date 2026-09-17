@@ -6,7 +6,6 @@ import Services from "./components/Services.jsx";
 import Impact from "./components/Impact.jsx";
 import Stories from "./components/Stories.jsx";
 import WhyChooseUs from "./components/WhyChooseUs.jsx";
-import Partners from "./components/Partners.jsx";
 import FinalCTA from "./components/FinalCTA.jsx";
 import Footer from "./components/Footer.jsx";
 import WhatsAppChat from "./components/WhatsAppChat.jsx";
@@ -27,7 +26,6 @@ export default function App() {
         <Impact />
         <Stories />
         <WhyChooseUs />
-        <Partners />
         <FinalCTA onBook={openBooking} />
       </main>
       <Footer />
