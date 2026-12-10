@@ -5,6 +5,7 @@ const S = { stroke: "#1B1A1C" };
 export function ServiceIcon({ name, size = 64 }) {
   const p = { width: size, height: size, viewBox: "0 0 64 64", fill: "none" };
   switch (name) {
+    case "startup":
     case "finance":
       return (
         <svg {...p} aria-hidden>
@@ -29,22 +30,13 @@ export function ServiceIcon({ name, size = 64 }) {
         </svg>
       );
     case "web":
+    default:
       return (
         <svg {...p} aria-hidden>
           <rect x="8" y="14" width="48" height="34" rx="6" fill="#fff" {...S} strokeWidth="3" />
           <path d="M8 24h48" {...S} strokeWidth="3" />
           <circle cx="15" cy="19" r="1.6" fill="#1B1A1C" />
           <path d="M22 38l-5-5 5-5M42 38l5-5-5-5M34 30l-4 11" stroke="#FF8C5A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      );
-    case "marketing":
-    default:
-      return (
-        <svg {...p} aria-hidden>
-          <path d="M14 38V26l22-10v32L14 38Z" fill="#fff" {...S} strokeWidth="3" strokeLinejoin="round" />
-          <path d="M36 22c8 1 8 15 0 16" {...S} strokeWidth="3" strokeLinecap="round" />
-          <path d="M18 38v8c0 3 6 3 7 0v-6" {...S} strokeWidth="3" strokeLinecap="round" />
-          <path d="M48 16l4-4M50 24h6M48 32l4 4" stroke="#FF8C5A" strokeWidth="3" strokeLinecap="round" />
         </svg>
       );
   }

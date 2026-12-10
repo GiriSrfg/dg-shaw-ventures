@@ -27,7 +27,7 @@ export default function Services() {
       </div>
 
       {/* cards */}
-      <div className="wrap grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="wrap grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
         {SERVICES.map((s, i) => (
           <motion.article
             key={s.num}

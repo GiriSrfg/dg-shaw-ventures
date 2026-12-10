@@ -1,12 +1,54 @@
 // All editable copy in one place.
 
+export const PRODUCT = {
+  tag: "Our Product",
+  name: "visualworks.ai",
+  tagline: "AI Powered Visual Impact",
+  url: "https://visualworks.ai/app#",
+  headline: "VISUALWORKS.AI",
+  lead: "The visual intelligence platform — turn one sentence into researched decks, fact-locked résumés, reports, certificates, business cards, brochures, menus, banners, posts, stories, invites and greetings.",
+  description:
+    "One sentence in — a researched deck, a fact-locked résumé, report or certificate, or a print-ready card, brochure, menu, banner, post, story, invite or greeting out, on your brand, in English and 26 languages including Indian scripts.",
+  highlights: [
+    "Fact-checked research & zero data retention",
+    "On-brand output in English & 26 languages (10+ Indian scripts)",
+    "Export-ready PowerPoint (PPTX), PDF, Word, PNG, JPG & print bleed",
+  ],
+  suites: [
+    {
+      title: "Presentations & Decks",
+      desc: "Researched pitch decks, client proposals and executive updates — exported as editable PowerPoint or PDF.",
+      color: "#BFA9F2",
+      icon: "deck",
+    },
+    {
+      title: "Career & Academic",
+      desc: "Fact-locked résumés, structured reports and bulk certificates ready in PDF and Word.",
+      color: "#F6C445",
+      icon: "career",
+    },
+    {
+      title: "Business Kit",
+      desc: "Print-ready business cards, brochures, menus, posters and banners with bleed and crop marks.",
+      color: "#FF8C5A",
+      icon: "business",
+    },
+    {
+      title: "Social & Occasion Kit",
+      desc: "On-brand posts, stories, wedding invitations and festival greetings tailored to your brand and script.",
+      color: "#88B27A",
+      icon: "social",
+    },
+  ],
+};
+
 export const SERVICES = [
   {
     num: "01",
-    title: "Financial & Investment Advisory",
-    desc: "Company valuation, modelling and growth strategy built on hard numbers.",
+    title: "Startup Advisory",
+    desc: "Company valuation, financial modelling and growth strategy built on hard numbers.",
     color: "#BFA9F2",
-    icon: "finance",
+    icon: "startup",
   },
   {
     num: "02",
@@ -29,13 +71,6 @@ export const SERVICES = [
     color: "#88B27A",
     icon: "web",
   },
-  {
-    num: "05",
-    title: "Digital Marketing",
-    desc: "Campaigns that put your brand in front of the right audience.",
-    color: "#7FB7E8",
-    icon: "marketing",
-  },
 ];
 
 export const STORIES = [
@@ -45,13 +80,6 @@ export const STORIES = [
     desc: "Rebuilt a dated site into a fast, modern platform — lifting enquiries by 3×.",
     bg: "#BFA9F2",
     art: "web",
-  },
-  {
-    cat: "Digital Marketing",
-    title: "A Campaign That Took Off",
-    desc: "Targeted strategy doubled qualified leads within a single quarter.",
-    bg: "#FF8C5A",
-    art: "chart",
   },
   {
     cat: "Education",
@@ -68,7 +96,7 @@ export const STORIES = [
     art: "house",
   },
   {
-    cat: "Finance",
+    cat: "Startup Advisory",
     title: "Business Growth Consulting",
     desc: "A valuation-led roadmap that doubled a founder's negotiating power at raise.",
     bg: "#7FB7E8",
@@ -84,20 +112,19 @@ export const METRICS = [
 ];
 
 export const FEATURES = [
-  { e: "🏆", title: "Trusted Expertise", desc: "Specialists across finance, property, education and tech — not generalists guessing.", color: "#F6C445" },
+  { e: "🏆", title: "Trusted Expertise", desc: "Specialists across startup advisory, property, education and tech — not generalists guessing.", color: "#F6C445" },
   { e: "🎯", title: "Tailored Strategies", desc: "Advice shaped around your goals, your numbers and your appetite for risk.", color: "#BFA9F2" },
-  { e: "🧩", title: "Multi-Domain Consulting", desc: "One partner for finance, real estate, education and digital — all under one roof.", color: "#FF8C5A" },
+  { e: "🧩", title: "Multi-Domain Consulting", desc: "One partner for startup advisory, real estate, education and technology — all under one roof.", color: "#FF8C5A" },
   { e: "🤝", title: "Long-Term Support", desc: "We stay in your corner well past the first decision — through every milestone.", color: "#88B27A" },
 ];
 
 export const PARTNERS = ["Northvale", "Brightpath", "Meridian", "Oakline", "Vertex&Co"];
 
 export const SERVICE_OPTIONS = [
-  { val: "Financial & Investment Advisory", e: "💹" },
+  { val: "Startup Advisory", e: "🚀" },
   { val: "Real Estate Consulting", e: "🏠" },
   { val: "Educational Consulting", e: "🎓" },
   { val: "Website Development", e: "💻" },
-  { val: "Digital Marketing", e: "📣" },
   { val: "Not sure yet", e: "✨" },
 ];
 

@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import Logo from "./Logo.jsx";
 
 const LINKS = [
+  { label: "Our Products", href: "#products" },
   { label: "Services", href: "#services" },
   { label: "Work", href: "#stories" },
   { label: "About Us", href: "#why" },

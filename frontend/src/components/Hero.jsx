@@ -36,7 +36,7 @@ export default function Hero({ onBook }) {
             className="inline-flex items-center gap-2 font-semibold text-[0.78rem] sm:text-[0.82rem] text-muted bg-white border border-black/10 rounded-full px-4 py-2 mb-5"
           >
             <span className="w-2.5 h-2.5 rounded-full bg-orange shrink-0" />
-            Finance · Real Estate · Education · Tech · Marketing
+            Startup Advisory · Real Estate · Education · Tech
           </motion.span>
 
           <h1 className="font-display font-extrabold leading-[0.86] text-[clamp(3.1rem,13vw,6.6rem)]">
@@ -53,7 +53,7 @@ export default function Hero({ onBook }) {
 
           <motion.p variants={item} className="text-[1.05rem] sm:text-[1.1rem] text-muted max-w-[44ch] mt-6 mb-8 leading-relaxed">
             D&amp;G Shaw Ventures helps businesses, investors, students and professionals win — through expert
-            consulting in Finance, Real Estate, Education, Technology and Digital Marketing.
+            consulting in Startup Advisory, Real Estate, Education and Technology.
           </motion.p>
 
           <motion.div variants={item} className="flex flex-col xs:flex-row sm:flex-row gap-3 sm:gap-4">

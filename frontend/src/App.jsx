@@ -1,7 +1,7 @@
 import { useState, useCallback } from "react";
 import Nav from "./components/Nav.jsx";
 import Hero from "./components/Hero.jsx";
-import WhoWeHelp from "./components/WhoWeHelp.jsx";
+import Products from "./components/Products.jsx";
 import Services from "./components/Services.jsx";
 import Impact from "./components/Impact.jsx";
 import Stories from "./components/Stories.jsx";
@@ -21,7 +21,7 @@ export default function App() {
       <Nav onBook={openBooking} />
       <main>
         <Hero onBook={openBooking} />
-        <WhoWeHelp onBook={openBooking} />
+        <Products />
         <Services />
         <Impact />
         <Stories />

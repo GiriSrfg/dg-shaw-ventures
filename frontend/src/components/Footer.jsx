@@ -6,6 +6,7 @@ const COLS = [
     links: [
       ["Home", "#top"],
       ["About", "#why"],
+      ["Our Products", "#products"],
       ["Services", "#services"],
       ["Projects", "#stories"],
       ["Contact", "#cta"],
@@ -14,11 +15,10 @@ const COLS = [
   {
     h: "Services",
     links: [
-      ["Finance", "#services"],
+      ["Startup Advisory", "#services"],
       ["Real Estate", "#services"],
       ["Education", "#services"],
       ["Web Development", "#services"],
-      ["Digital Marketing", "#services"],
     ],
   },
 ];
