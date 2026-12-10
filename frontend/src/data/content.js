@@ -45,31 +45,31 @@ export const PRODUCT = {
 export const SERVICES = [
   {
     num: "01",
+    title: "Website Development",
+    desc: "Fast, modern websites engineered to convert visitors into clients.",
+    color: "#88B27A",
+    icon: "web",
+  },
+  {
+    num: "02",
     title: "Startup Advisory",
     desc: "Company valuation, financial modelling and growth strategy built on hard numbers.",
     color: "#BFA9F2",
     icon: "startup",
   },
   {
-    num: "02",
+    num: "03",
     title: "Real Estate Consulting",
     desc: "Property valuation and investment guidance that protects your capital.",
     color: "#F6C445",
     icon: "realestate",
   },
   {
-    num: "03",
+    num: "04",
     title: "Educational Consulting",
     desc: "Career and course counseling that sets students on the right path.",
     color: "#FF8C5A",
     icon: "education",
-  },
-  {
-    num: "04",
-    title: "Website Development",
-    desc: "Fast, modern websites engineered to convert visitors into clients.",
-    color: "#88B27A",
-    icon: "web",
   },
 ];
 
@@ -121,10 +121,10 @@ export const FEATURES = [
 export const PARTNERS = ["Northvale", "Brightpath", "Meridian", "Oakline", "Vertex&Co"];
 
 export const SERVICE_OPTIONS = [
+  { val: "Website Development", e: "💻" },
   { val: "Startup Advisory", e: "🚀" },
   { val: "Real Estate Consulting", e: "🏠" },
   { val: "Educational Consulting", e: "🎓" },
-  { val: "Website Development", e: "💻" },
   { val: "Not sure yet", e: "✨" },
 ];
 

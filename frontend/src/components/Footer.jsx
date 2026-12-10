@@ -15,10 +15,10 @@ const COLS = [
   {
     h: "Services",
     links: [
+      ["Web Development", "#services"],
       ["Startup Advisory", "#services"],
       ["Real Estate", "#services"],
       ["Education", "#services"],
-      ["Web Development", "#services"],
     ],
   },
 ];
